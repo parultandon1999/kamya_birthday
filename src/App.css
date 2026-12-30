@@ -1413,6 +1413,14 @@
   }
 }
 
+/* Expand cleanly to full scrollable height when Page 2 Chaos Hub is active */
+.poster-stage.is-hub-mode {
+  aspect-ratio: auto;
+  height: 100dvh;
+  width: min(100vw, 460px);
+  max-width: 460px;
+}
+
 /* ——— Page 2: Welcome to the Chaos! ——— */
 .scene-layer.is-hidden-chaos {
   opacity: 0;

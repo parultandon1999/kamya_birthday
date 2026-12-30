@@ -5,6 +5,7 @@ import kamyaChappalPhoto from './assets/kamya-chappal.webp'
 import kamyaCryingGif from './assets/Gemini_Generated_Gif_495e7b579788166a.gif'
 import kamyaChaosVideo from './assets/gemini_generated_video_9719859d.mp4'
 import { PixelDissolve } from './components/PixelDissolve'
+import { ChaosHub } from './components/ChaosHub'
 import {
   FeminineSparkleBurst,
   HeartPortalCurtain,
@@ -370,7 +371,11 @@ function App() {
         <SoundIcon muted={muted} />
       </button>
 
-      <div className={`poster-stage${isBonking ? ' is-bonking' : ''}`}>
+      <div
+        className={`poster-stage${isBonking ? ' is-bonking' : ''}${
+          isChaos ? ' is-hub-mode' : ''
+        }`}
+      >
         {/* Persistent exact background clouds (never re-mounts or flickers) */}
         <SoftClouds className="clouds-bg" />
 
@@ -622,50 +627,19 @@ function App() {
           <DoublePinkLine className="chappal-footer-line" />
         </section>
 
-        {/* ——— Page 2: Welcome to the Chaos! ——— */}
+        {/* ——— Page 2: Full Interactive Birthday Chaos Hub ——— */}
         <section
           className={`scene-layer${isChaos ? ' is-active' : ' is-hidden-chaos'}`}
           aria-hidden={!isChaos}
           inert={!isChaos}
         >
-          <DoubleSparkleTop className="chaos-page-sparkle-l" />
-          <DoubleSparkleBottom className="chaos-page-sparkle-r" />
-          <MiniHeart className="chaos-page-heart-l" />
-          <GiftDoodle className="chaos-page-gift-r" />
-
-          <div className="chaos-page-inner">
-            <span className="chaos-page-kicker">
-              You&apos;re officially invited 🎉
-            </span>
-            <h1 className="chaos-page-title">
-              Welcome to
-              <br />
-              My Birthday!
-            </h1>
-            <div className="chaos-page-card">
-              <CrownDoodle className="chaos-card-crown" />
-              <img
-                src={kamyaPhoto}
-                alt="Kamya smiling happily"
-                className="chaos-card-photo"
-                draggable={false}
-              />
-            </div>
-            <p className="chaos-page-msg">
-              Glad you chose the pink button!{' '}
-              <span className="emoji-plain" aria-hidden="true">💗</span>
-              <br />
-              Get ready to celebrate with me...
-            </p>
-            <CakeDoodle className="chaos-page-cake" />
-            <button
-              type="button"
-              className="chaos-back-btn"
-              onClick={handleTryAgain}
-            >
-              Start Over
-            </button>
-          </div>
+          <ChaosHub
+            active={isChaos}
+            muted={muted}
+            onCelebrate={() => setConfetti(makeConfettiBatch())}
+            onToast={showToastMessage}
+            onStartOver={handleTryAgain}
+          />
         </section>
 
         {/* Flying chappal bonk animation */}
