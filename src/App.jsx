@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import kamyaPhoto from './assets/kamya-cutout.webp'
 import kamyaAngryPhoto from './assets/kamya-angry.webp'
 import kamyaChappalPhoto from './assets/kamya-chappal.webp'
 import kamyaCryingGif from './assets/Gemini_Generated_Gif_495e7b579788166a.gif'
+import kamyaChaosVideo from './assets/gemini_generated_video_9719859d.mp4'
 import { PixelDissolve } from './components/PixelDissolve'
 import { playBonk, playParty, playPop, playSadFade } from './utils/sounds'
 import {
@@ -75,6 +76,8 @@ function App() {
   const [screen, setScreen] = useState('intro')
   // finalePhase: 'none' | 'dissolve-out' | 'reveal-media' | 'playing' | 'dissolve-end' | 'ended'
   const [finalePhase, setFinalePhase] = useState('none')
+  // welcomePhase: 'none' | 'opening' | 'playing' | 'closing'
+  const [welcomePhase, setWelcomePhase] = useState('none')
   const [isWiggling, setIsWiggling] = useState(false)
   const [isBonking, setIsBonking] = useState(false)
   const [chappalBurstKey, setChappalBurstKey] = useState(0)
@@ -86,11 +89,15 @@ function App() {
   const noClickCount = useRef(0)
   const gifBlobRef = useRef(null)
   const objectUrlRef = useRef('')
+  const videoRef = useRef(null)
+  const welcomeClosingRef = useRef(false)
+  const mutedRef = useRef(muted)
   const toastTimer = useRef(null)
   const wiggleTimer = useRef(null)
   const bonkTimer = useRef(null)
   const finaleTimer = useRef(null)
   const chaosTimer = useRef(null)
+  const videoTimer = useRef(null)
 
   const revokeActiveGifUrl = () => {
     if (objectUrlRef.current) {
@@ -125,9 +132,65 @@ function App() {
       clearTimeout(bonkTimer.current)
       clearTimeout(finaleTimer.current)
       clearTimeout(chaosTimer.current)
+      clearTimeout(videoTimer.current)
       revokeActiveGifUrl()
     }
   }, [])
+
+  // Sync live mute toggle with welcome video audio & ref
+  useEffect(() => {
+    mutedRef.current = muted
+    const vid = videoRef.current
+    if (vid) {
+      vid.muted = muted
+    }
+  }, [muted])
+
+  const finishWelcomeVideo = useCallback(() => {
+    if (welcomeClosingRef.current) return
+    welcomeClosingRef.current = true
+    clearTimeout(videoTimer.current)
+    // Switch Page 2 underneath right as the silk veil brightens
+    setWelcomePhase('closing')
+    setScreen('chaos')
+    setConfetti(makeConfettiBatch())
+    playParty(mutedRef.current)
+    clearTimeout(chaosTimer.current)
+    chaosTimer.current = setTimeout(() => {
+      welcomeClosingRef.current = false
+      setWelcomePhase('none')
+    }, 640)
+  }, [])
+
+  // Start welcome video at 1.25x speed with pitch preserved when overlay mounts
+  useEffect(() => {
+    if (welcomePhase !== 'opening') return undefined
+    const vid = videoRef.current
+    if (vid) {
+      vid.currentTime = 0
+      vid.playbackRate = 1.25
+      if ('preservesPitch' in vid) {
+        vid.preservesPitch = true
+      }
+      vid.muted = mutedRef.current
+      vid.play().catch(() => {
+        // Fallback to muted if browser restricts unmuted playback
+        vid.muted = true
+        vid.play().catch(() => {})
+      })
+    }
+    const openDone = setTimeout(() => {
+      setWelcomePhase((prev) => (prev === 'opening' ? 'playing' : prev))
+    }, 780)
+    // Safety fallback if a mobile browser delays `ended`
+    clearTimeout(videoTimer.current)
+    videoTimer.current = setTimeout(() => {
+      finishWelcomeVideo()
+    }, 9500)
+    return () => {
+      clearTimeout(openDone)
+    }
+  }, [welcomePhase, finishWelcomeVideo])
 
   // Start pixel-by-pixel fade-out right as the 4200ms play-once GIF finishes on its final frame
   useEffect(() => {
@@ -164,13 +227,11 @@ function App() {
   }
 
   const handleEnterChaos = () => {
-    playParty(muted)
+    playPop(muted)
+    welcomeClosingRef.current = false
     setToastMsg('')
     setConfetti(makeConfettiBatch())
-    clearTimeout(chaosTimer.current)
-    chaosTimer.current = setTimeout(() => {
-      setScreen('chaos')
-    }, 320)
+    setWelcomePhase('opening')
   }
 
   // No #1
@@ -223,14 +284,17 @@ function App() {
 
   const handleTryAgain = () => {
     playPop(muted)
+    welcomeClosingRef.current = false
     clearTimeout(toastTimer.current)
     clearTimeout(finaleTimer.current)
     clearTimeout(chaosTimer.current)
+    clearTimeout(videoTimer.current)
     revokeActiveGifUrl()
     setActiveGifUrl('')
     noClickCount.current = 0
     setToastMsg('')
     setFinalePhase('none')
+    setWelcomePhase('none')
     setScreen('intro')
   }
 
@@ -584,6 +648,34 @@ function App() {
         <div className="chaos-toast" role="status" aria-live="polite">
           {toastMsg}
         </div>
+      )}
+
+      {/* Full-screen welcome video with smooth circular iris-portal bloom (non-pixelated) */}
+      {welcomePhase !== 'none' && (
+        <>
+          <div
+            className={`welcome-video-overlay${
+              welcomePhase === 'opening'
+                ? ' is-opening'
+                : welcomePhase === 'closing'
+                  ? ' is-closing'
+                  : ' is-playing'
+            }`}
+          >
+            <video
+              ref={videoRef}
+              src={kamyaChaosVideo}
+              className="welcome-video-el"
+              playsInline
+              preload="auto"
+              onEnded={finishWelcomeVideo}
+            />
+            <div className="welcome-video-veil" aria-hidden="true" />
+          </div>
+          {welcomePhase === 'opening' && (
+            <div className="iris-glow-ring" aria-hidden="true" />
+          )}
+        </>
       )}
 
       {/* True full-screen crying GIF (no black bars, no corner star, fresh blob: URL per replay) */}

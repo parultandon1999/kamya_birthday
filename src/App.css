@@ -1177,6 +1177,132 @@
   height: 20px;
 }
 
+/* ——— Welcome Video (Iris Portal Bloom — non-pixelated!) ——— */
+.welcome-video-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 75;
+  overflow: hidden;
+  background-color: #fddee6;
+  transform-origin: center center;
+  clip-path: circle(0% at 50% 68%);
+  opacity: 0;
+  pointer-events: auto;
+  will-change: clip-path, opacity, transform;
+}
+
+.welcome-video-overlay.is-opening {
+  animation: iris-open 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.welcome-video-overlay.is-playing {
+  clip-path: circle(160% at 50% 50%);
+  opacity: 1;
+}
+
+.welcome-video-overlay.is-closing {
+  clip-path: circle(160% at 50% 50%);
+  animation: veil-fade-out 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Warm soft-pink glow ring that sweeps outward with the iris portal */
+.iris-glow-ring {
+  position: fixed;
+  left: 50%;
+  top: 68%;
+  width: 24vmax;
+  height: 24vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 78;
+  border: 6px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 36px 14px rgba(255, 69, 145, 0.55),
+    inset 0 0 28px 6px rgba(255, 194, 220, 0.65);
+  transform: translate(-50%, -50%) scale(0.05);
+  opacity: 0.95;
+  animation: iris-ring-expand 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Slight close-up zoom crops out bottom-right corner star (✦) completely */
+.welcome-video-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 22%;
+  transform-origin: 48% 22%;
+  transform: scale(1.2);
+  display: block;
+}
+
+/* Gentle silk blush tint veil that blooms right as video exits to Page 2 */
+.welcome-video-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #fff4f8 0%, #fddee6 75%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome-video-overlay.is-closing .welcome-video-veil {
+  animation: veil-brighten 0.62s ease forwards;
+}
+
+@keyframes iris-open {
+  0% {
+    clip-path: circle(0% at 50% 68%);
+    opacity: 0.4;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: circle(160% at 50% 50%);
+    opacity: 1;
+  }
+}
+
+@keyframes iris-ring-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.08);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(9.5);
+    opacity: 0;
+  }
+}
+
+@keyframes veil-fade-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes veil-brighten {
+  0% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 /* ——— Page 2: Welcome to the Chaos! ——— */
 .scene-layer.is-hidden-chaos {
   opacity: 0;
