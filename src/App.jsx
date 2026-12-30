@@ -4,6 +4,7 @@ import kamyaAngryPhoto from './assets/kamya-angry.webp'
 import kamyaChappalPhoto from './assets/kamya-chappal.webp'
 import kamyaCryingGif from './assets/Gemini_Generated_Gif_495e7b579788166a.gif'
 import { PixelDissolve } from './components/PixelDissolve'
+import { playBonk, playParty, playPop, playSadFade } from './utils/sounds'
 import {
   AngerVein,
   AngryBurstRight,
@@ -32,15 +33,15 @@ import './App.css'
 const CONFETTI_COLORS = ['#ff2d8b', '#ffe45e', '#ffffff', '#ff75b5', '#6b1434']
 
 function makeConfettiBatch() {
-  return Array.from({ length: 24 }, (_, idx) => {
-    const angle = (Math.PI * 2 * idx) / 24 + (Math.random() - 0.5) * 0.25
-    const dist = 26 + Math.random() * 28
+  return Array.from({ length: 28 }, (_, idx) => {
+    const angle = (Math.PI * 2 * idx) / 28 + (Math.random() - 0.5) * 0.25
+    const dist = 28 + Math.random() * 30
     return {
       id: `${Date.now()}-${idx}`,
       color: CONFETTI_COLORS[idx % CONFETTI_COLORS.length],
       dx: `${(Math.cos(angle) * dist).toFixed(1)}cqi`,
-      dy: `${(Math.sin(angle) * dist - 14).toFixed(1)}cqi`,
-      rot: `${Math.round((Math.random() - 0.5) * 420)}deg`,
+      dy: `${(Math.sin(angle) * dist - 16).toFixed(1)}cqi`,
+      rot: `${Math.round((Math.random() - 0.5) * 440)}deg`,
       circle: idx % 3 === 0,
     }
   })
@@ -51,6 +52,25 @@ const CHAPPAL_TOASTS = [
   'अरे मान जाओ यार! 🥺',
 ]
 
+function SoundIcon({ muted }) {
+  if (muted) {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="22" y1="9" x2="16" y2="15" />
+        <line x1="16" y1="9" x2="22" y2="15" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+  )
+}
+
 function App() {
   const [screen, setScreen] = useState('intro')
   // finalePhase: 'none' | 'dissolve-out' | 'reveal-media' | 'playing' | 'dissolve-end' | 'ended'
@@ -59,15 +79,28 @@ function App() {
   const [isBonking, setIsBonking] = useState(false)
   const [chappalBurstKey, setChappalBurstKey] = useState(0)
   const [gifRunKey, setGifRunKey] = useState(0)
+  const [activeGifUrl, setActiveGifUrl] = useState('')
   const [confetti, setConfetti] = useState([])
   const [toastMsg, setToastMsg] = useState('')
+  const [muted, setMuted] = useState(false)
   const noClickCount = useRef(0)
+  const gifBlobRef = useRef(null)
+  const objectUrlRef = useRef('')
   const toastTimer = useRef(null)
   const wiggleTimer = useRef(null)
   const bonkTimer = useRef(null)
   const finaleTimer = useRef(null)
+  const chaosTimer = useRef(null)
+
+  const revokeActiveGifUrl = () => {
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current)
+      objectUrlRef.current = ''
+    }
+  }
 
   useEffect(() => {
+    let active = true
     // Preload & decode static portraits so transitions have zero flash
     ;[kamyaAngryPhoto, kamyaChappalPhoto].forEach((src) => {
       const img = new Image()
@@ -76,13 +109,23 @@ function App() {
         img.decode().catch(() => {})
       }
     })
-    // Warm HTTP cache for the play-once GIF without triggering its animation clock early
-    fetch(kamyaCryingGif).catch(() => {})
+    // Fetch play-once GIF into a Blob so every replay creates a fresh blob: URL starting at frame 0
+    fetch(kamyaCryingGif)
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (active && blob) {
+          gifBlobRef.current = blob
+        }
+      })
+      .catch(() => {})
     return () => {
+      active = false
       clearTimeout(toastTimer.current)
       clearTimeout(wiggleTimer.current)
       clearTimeout(bonkTimer.current)
       clearTimeout(finaleTimer.current)
+      clearTimeout(chaosTimer.current)
+      revokeActiveGifUrl()
     }
   }, [])
 
@@ -109,13 +152,30 @@ function App() {
     }, 2400)
   }
 
+  const prepareFreshGifUrl = () => {
+    revokeActiveGifUrl()
+    if (gifBlobRef.current) {
+      const freshUrl = URL.createObjectURL(gifBlobRef.current)
+      objectUrlRef.current = freshUrl
+      setActiveGifUrl(freshUrl)
+    } else {
+      setActiveGifUrl(`${kamyaCryingGif}#run=${Date.now()}`)
+    }
+  }
+
   const handleEnterChaos = () => {
+    playParty(muted)
+    setToastMsg('')
     setConfetti(makeConfettiBatch())
-    showToastMessage('Chaos unlocked! Page 2 coming soon 🎉')
+    clearTimeout(chaosTimer.current)
+    chaosTimer.current = setTimeout(() => {
+      setScreen('chaos')
+    }, 320)
   }
 
   // No #1
   const handleNoClick = () => {
+    playPop(muted)
     noClickCount.current = 1
     setToastMsg('')
     setScreen('angry')
@@ -123,6 +183,7 @@ function App() {
 
   // No #2
   const handleStillNoClick = () => {
+    playPop(muted)
     noClickCount.current = 2
     setToastMsg('')
     setScreen('chappal')
@@ -134,13 +195,16 @@ function App() {
     const count = noClickCount.current
 
     if (count >= 5) {
+      playSadFade(muted)
       setToastMsg('')
       clearTimeout(toastTimer.current)
+      prepareFreshGifUrl()
       setGifRunKey((k) => k + 1)
       setFinalePhase('dissolve-out')
       return
     }
 
+    playBonk(muted)
     const toastIdx = Math.min(count - 3, CHAPPAL_TOASTS.length - 1)
     showToastMessage(CHAPPAL_TOASTS[Math.max(0, toastIdx)])
     setChappalBurstKey((k) => k + 1)
@@ -158,8 +222,12 @@ function App() {
   }
 
   const handleTryAgain = () => {
+    playPop(muted)
     clearTimeout(toastTimer.current)
     clearTimeout(finaleTimer.current)
+    clearTimeout(chaosTimer.current)
+    revokeActiveGifUrl()
+    setActiveGifUrl('')
     noClickCount.current = 0
     setToastMsg('')
     setFinalePhase('none')
@@ -169,6 +237,7 @@ function App() {
   const isIntro = screen === 'intro'
   const isAngry = screen === 'angry'
   const isChappal = screen === 'chappal'
+  const isChaos = screen === 'chaos'
   const showCryingMedia =
     finalePhase === 'reveal-media' ||
     finalePhase === 'playing' ||
@@ -176,6 +245,15 @@ function App() {
 
   return (
     <main className="page-shell">
+      <button
+        type="button"
+        className="sound-toggle"
+        aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+        onClick={() => setMuted((m) => !m)}
+      >
+        <SoundIcon muted={muted} />
+      </button>
+
       <div className={`poster-stage${isBonking ? ' is-bonking' : ''}`}>
         {/* Persistent exact background clouds (never re-mounts or flickers) */}
         <SoftClouds className="clouds-bg" />
@@ -428,6 +506,52 @@ function App() {
           <DoublePinkLine className="chappal-footer-line" />
         </section>
 
+        {/* ——— Page 2: Welcome to the Chaos! ——— */}
+        <section
+          className={`scene-layer${isChaos ? ' is-active' : ' is-hidden-chaos'}`}
+          aria-hidden={!isChaos}
+          inert={!isChaos}
+        >
+          <DoubleSparkleTop className="chaos-page-sparkle-l" />
+          <DoubleSparkleBottom className="chaos-page-sparkle-r" />
+          <MiniHeart className="chaos-page-heart-l" />
+          <GiftDoodle className="chaos-page-gift-r" />
+
+          <div className="chaos-page-inner">
+            <span className="chaos-page-kicker">
+              Officially inside 🎉
+            </span>
+            <h1 className="chaos-page-title">
+              Happy Birthday,
+              <br />
+              Kamya!
+            </h1>
+            <div className="chaos-page-card">
+              <CrownDoodle className="chaos-card-crown" />
+              <img
+                src={kamyaPhoto}
+                alt="Kamya smiling happily"
+                className="chaos-card-photo"
+                draggable={false}
+              />
+            </div>
+            <p className="chaos-page-msg">
+              Finally chose the pink button!{' '}
+              <span className="emoji-plain" aria-hidden="true">💗</span>
+              <br />
+              Cake, cringe, and chaos await...
+            </p>
+            <CakeDoodle className="chaos-page-cake" />
+            <button
+              type="button"
+              className="chaos-back-btn"
+              onClick={handleTryAgain}
+            >
+              Start Over
+            </button>
+          </div>
+        </section>
+
         {/* Flying chappal bonk animation */}
         {chappalBurstKey > 0 && (
           <ChappalIcon
@@ -462,15 +586,15 @@ function App() {
         </div>
       )}
 
-      {/* True full-screen crying GIF (no black bars, no corner star) */}
-      {showCryingMedia && (
+      {/* True full-screen crying GIF (no black bars, no corner star, fresh blob: URL per replay) */}
+      {showCryingMedia && activeGifUrl && (
         <div
           className="crying-fullscreen"
           aria-label="Kamya tearing up holding her slipper"
         >
           <img
             key={`fg-${gifRunKey}`}
-            src={kamyaCryingGif}
+            src={activeGifUrl}
             alt="Kamya tearing up holding a floral slipper"
             className="crying-gif-img"
             draggable={false}

@@ -1142,6 +1142,195 @@
   transform: scale(0.95);
 }
 
+/* ——— Sound Toggle Pill ——— */
+.sound-toggle {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 95;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #d44d87;
+  background: rgba(255, 245, 249, 0.88);
+  color: #6b1035;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(180, 42, 102, 0.16);
+  backdrop-filter: blur(6px);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.sound-toggle:hover {
+  transform: scale(1.06);
+  background: #fff;
+}
+
+.sound-toggle:active {
+  transform: scale(0.92);
+}
+
+.sound-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ——— Page 2: Welcome to the Chaos! ——— */
+.scene-layer.is-hidden-chaos {
+  opacity: 0;
+  transform: translate3d(0, 3cqi, 0) scale(0.94);
+  pointer-events: none;
+}
+
+.chaos-page-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8cqi 6cqi 12cqi;
+  text-align: center;
+  gap: 3.4cqi;
+  z-index: 4;
+}
+
+.chaos-page-sparkle-l {
+  position: absolute;
+  left: 6%;
+  top: 7%;
+  width: 9%;
+  z-index: 3;
+  pointer-events: none;
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+.chaos-page-sparkle-r {
+  position: absolute;
+  right: 6%;
+  top: 12%;
+  width: 10%;
+  z-index: 3;
+  pointer-events: none;
+  animation: float-gentle 3.8s 0.6s ease-in-out infinite;
+}
+
+.chaos-page-heart-l {
+  position: absolute;
+  left: 7%;
+  bottom: 14%;
+  width: 8%;
+  z-index: 3;
+  pointer-events: none;
+  animation: float-gentle 3.9s 0.4s ease-in-out infinite;
+}
+
+.chaos-page-gift-r {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  width: 17%;
+  z-index: 3;
+  transform: rotate(-10deg);
+  pointer-events: none;
+  animation: bob-tilt-right 4.4s ease-in-out infinite;
+}
+
+.chaos-page-kicker {
+  display: inline-block;
+  padding: 1.4cqi 4.2cqi;
+  border-radius: 999px;
+  border: 0.55cqi solid #ff4d9f;
+  background: rgba(255, 250, 252, 0.92);
+  color: #8c1747;
+  font-size: 3.7cqi;
+  font-weight: 700;
+  box-shadow: 0 0.8cqi 2.2cqi rgba(255, 77, 159, 0.16);
+}
+
+.chaos-page-title {
+  margin: 0;
+  font-family: 'Dancing Script', 'Playpen Sans', cursive;
+  font-size: 13.5cqi;
+  font-weight: 700;
+  line-height: 1.06;
+  color: #7c0f3c;
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9),
+    0 6px 20px rgba(255, 77, 159, 0.22);
+}
+
+.chaos-page-card {
+  position: relative;
+  width: 78%;
+  padding: 3.2cqi 3.2cqi 2.2cqi;
+  border-radius: 6cqi;
+  background: linear-gradient(180deg, #fff8fb 0%, #ffe6f0 100%);
+  border: 0.75cqi solid #b82c70;
+  box-shadow:
+    0 0 0 1.2cqi rgba(255, 255, 255, 0.9),
+    0 2cqi 4.8cqi rgba(160, 24, 84, 0.2);
+}
+
+.chaos-card-crown {
+  position: absolute;
+  top: -10%;
+  right: 8%;
+  width: 24%;
+  pointer-events: none;
+  animation: crown-float 3s ease-in-out infinite;
+}
+
+.chaos-card-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4cqi;
+  background: radial-gradient(circle at 50% 60%, #ffeaf2 0%, #fddee6 100%);
+}
+
+.chaos-page-msg {
+  margin: 0;
+  max-width: 82%;
+  font-size: 4.3cqi;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #5d0e2a;
+}
+
+.chaos-page-cake {
+  width: 15cqi;
+  margin-top: -1cqi;
+  animation: bob-tilt-left 4s ease-in-out infinite;
+}
+
+.chaos-back-btn {
+  padding: 2.2cqi 6.5cqi;
+  border-radius: 999px;
+  border: 0.65cqi solid #b82c70;
+  background: linear-gradient(180deg, #fff8fb 0%, #ffdce9 100%);
+  color: #530a24;
+  font-family: inherit;
+  font-size: 4.2cqi;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1cqi rgba(255, 255, 255, 0.8),
+    0 1cqi 2.4cqi rgba(184, 44, 112, 0.16);
+  transition: transform 0.18s ease;
+}
+
+.chaos-back-btn:hover {
+  transform: scale(1.04);
+}
+
+.chaos-back-btn:active {
+  transform: scale(0.95);
+}
+
 @keyframes crying-dramatic {
   0% {
     transform: scale(1) translate(0, 0);
