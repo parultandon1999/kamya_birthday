@@ -267,7 +267,7 @@ function App() {
           <DoubleSparkleTop className="sparkle-top" />
 
           <header className="hero-headline">
-            <h1>Hey, Kamya!</h1>
+            <h1>It&apos;s My Birthday!</h1>
           </header>
           <SwashUnderline className="hero-underline" variant="hero" />
           <HeroHeart className="hero-heart" />
@@ -277,7 +277,7 @@ function App() {
 
           <div className="hero-subtitle">
             <p>
-              Ready for your
+              Ready for my
               <br />
               <span className="sub-line-2">
                 birthday madness?{' '}
@@ -335,7 +335,7 @@ function App() {
             <p>
               Psst... there&apos;s cake, cringe, and
               <br />
-              a whole lot of you inside. <span aria-hidden="true">💗🎉</span>
+              a whole lot of me inside. <span aria-hidden="true">💗🎉</span>
             </p>
           </footer>
           <SwashUnderline className="footer-underline" variant="footer" />
@@ -519,12 +519,12 @@ function App() {
 
           <div className="chaos-page-inner">
             <span className="chaos-page-kicker">
-              Officially inside 🎉
+              You&apos;re officially invited 🎉
             </span>
             <h1 className="chaos-page-title">
-              Happy Birthday,
+              Welcome to
               <br />
-              Kamya!
+              My Birthday!
             </h1>
             <div className="chaos-page-card">
               <CrownDoodle className="chaos-card-crown" />
@@ -536,10 +536,10 @@ function App() {
               />
             </div>
             <p className="chaos-page-msg">
-              Finally chose the pink button!{' '}
+              Glad you chose the pink button!{' '}
               <span className="emoji-plain" aria-hidden="true">💗</span>
               <br />
-              Cake, cringe, and chaos await...
+              Get ready to celebrate with me...
             </p>
             <CakeDoodle className="chaos-page-cake" />
             <button
