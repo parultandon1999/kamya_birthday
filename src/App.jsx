@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import kamyaPhoto from './assets/kamya-cutout.webp'
 import kamyaAngryPhoto from './assets/kamya-angry.webp'
 import kamyaChappalPhoto from './assets/kamya-chappal.webp'
-import kamyaCryingMedia from './assets/kamya-crying.webp'
+import kamyaCryingGif from './assets/Gemini_Generated_Gif_495e7b579788166a.gif'
 import { PixelDissolve } from './components/PixelDissolve'
 import {
   AngerVein,
@@ -58,6 +58,7 @@ function App() {
   const [isWiggling, setIsWiggling] = useState(false)
   const [isBonking, setIsBonking] = useState(false)
   const [chappalBurstKey, setChappalBurstKey] = useState(0)
+  const [gifRunKey, setGifRunKey] = useState(0)
   const [confetti, setConfetti] = useState([])
   const [toastMsg, setToastMsg] = useState('')
   const noClickCount = useRef(0)
@@ -67,8 +68,8 @@ function App() {
   const finaleTimer = useRef(null)
 
   useEffect(() => {
-    // Preload & decode all portraits so transitions have zero flash
-    ;[kamyaAngryPhoto, kamyaChappalPhoto, kamyaCryingMedia].forEach((src) => {
+    // Preload & decode all media so transitions have zero flash
+    ;[kamyaAngryPhoto, kamyaChappalPhoto, kamyaCryingGif].forEach((src) => {
       const img = new Image()
       img.src = src
       if (typeof img.decode === 'function') {
@@ -83,13 +84,13 @@ function App() {
     }
   }, [])
 
-  // Advance crying media playback → pixel-by-pixel fade to blank ending
+  // Advance after the real GIF plays its full 3.0s (30 frames @ 100ms) loop
   useEffect(() => {
     if (finalePhase === 'playing') {
       clearTimeout(finaleTimer.current)
       finaleTimer.current = setTimeout(() => {
         setFinalePhase('dissolve-end')
-      }, 3600)
+      }, 3100)
     }
     return () => clearTimeout(finaleTimer.current)
   }, [finalePhase])
@@ -129,6 +130,7 @@ function App() {
     if (count >= 5) {
       setToastMsg('')
       clearTimeout(toastTimer.current)
+      setGifRunKey((k) => k + 1)
       setFinalePhase('dissolve-out')
       return
     }
@@ -454,15 +456,21 @@ function App() {
         </div>
       )}
 
-      {/* Full-screen crying scene revealed pixel by pixel */}
+      {/* Full-screen crying GIF revealed pixel by pixel (cropped cleanly: no black bars, no corner star) */}
       {showCryingMedia && (
-        <div className="crying-fullscreen" aria-label="Kamya tearing up holding her slipper">
-          <img
-            src={kamyaCryingMedia}
-            alt="Kamya tearing up holding a floral slipper"
-            className="crying-media"
-            draggable={false}
-          />
+        <div
+          className="crying-fullscreen"
+          aria-label="Kamya tearing up holding her slipper"
+        >
+          <div className="crying-gif-crop">
+            <img
+              key={`fg-${gifRunKey}`}
+              src={kamyaCryingGif}
+              alt="Kamya tearing up holding a floral slipper"
+              className="crying-gif-img"
+              draggable={false}
+            />
+          </div>
         </div>
       )}
 
