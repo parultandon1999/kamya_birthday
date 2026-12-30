@@ -350,7 +350,7 @@ function App() {
               className="chaos-btn chappal-join-btn"
               onClick={handleEnterChaos}
             >
-              <span>ठीक है, मैं join करता हूँ...</span>
+              <span>ठीक है, ठीक है</span>
               <span className="emoji-plain" aria-hidden="true">🥺💗</span>
             </button>
           </div>
