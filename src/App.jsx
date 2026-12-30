@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import kamyaPhoto from './assets/kamya-cutout.webp'
 import kamyaAngryPhoto from './assets/kamya-angry.webp'
 import kamyaChappalPhoto from './assets/kamya-chappal.webp'
+import kamyaCryingMedia from './assets/kamya-crying.webp'
+import { PixelDissolve } from './components/PixelDissolve'
 import {
   AngerVein,
   AngryBurstRight,
@@ -45,26 +47,28 @@ function makeConfettiBatch() {
 }
 
 const CHAPPAL_TOASTS = [
-  'ले, खा चप्पल! 😤',
+  'खाओ चप्पल! 😤',
   'अरे मान जाओ यार! 🥺',
-  'पिंक बटन दबाओ, चप्पल मत खाओ! 😠',
 ]
 
 function App() {
   const [screen, setScreen] = useState('intro')
+  // finalePhase: 'none' | 'dissolve-out' | 'reveal-media' | 'playing' | 'dissolve-end' | 'ended'
+  const [finalePhase, setFinalePhase] = useState('none')
   const [isWiggling, setIsWiggling] = useState(false)
   const [isBonking, setIsBonking] = useState(false)
   const [chappalBurstKey, setChappalBurstKey] = useState(0)
   const [confetti, setConfetti] = useState([])
   const [toastMsg, setToastMsg] = useState('')
-  const chappalCount = useRef(0)
+  const noClickCount = useRef(0)
   const toastTimer = useRef(null)
   const wiggleTimer = useRef(null)
   const bonkTimer = useRef(null)
+  const finaleTimer = useRef(null)
 
   useEffect(() => {
-    // Preload & decode follow-up portraits so transitions have zero flash
-    ;[kamyaAngryPhoto, kamyaChappalPhoto].forEach((src) => {
+    // Preload & decode all portraits so transitions have zero flash
+    ;[kamyaAngryPhoto, kamyaChappalPhoto, kamyaCryingMedia].forEach((src) => {
       const img = new Image()
       img.src = src
       if (typeof img.decode === 'function') {
@@ -75,8 +79,20 @@ function App() {
       clearTimeout(toastTimer.current)
       clearTimeout(wiggleTimer.current)
       clearTimeout(bonkTimer.current)
+      clearTimeout(finaleTimer.current)
     }
   }, [])
+
+  // Advance crying media playback → pixel-by-pixel fade to blank ending
+  useEffect(() => {
+    if (finalePhase === 'playing') {
+      clearTimeout(finaleTimer.current)
+      finaleTimer.current = setTimeout(() => {
+        setFinalePhase('dissolve-end')
+      }, 3600)
+    }
+    return () => clearTimeout(finaleTimer.current)
+  }, [finalePhase])
 
   const showToastMessage = (msg) => {
     setToastMsg(msg)
@@ -91,20 +107,34 @@ function App() {
     showToastMessage('Chaos unlocked! Page 2 coming soon 🎉')
   }
 
+  // No #1
   const handleNoClick = () => {
+    noClickCount.current = 1
     setToastMsg('')
     setScreen('angry')
   }
 
+  // No #2
   const handleStillNoClick = () => {
+    noClickCount.current = 2
     setToastMsg('')
     setScreen('chappal')
   }
 
+  // No #3, #4, #5
   const handleChappalNoClick = () => {
-    const idx = chappalCount.current % CHAPPAL_TOASTS.length
-    chappalCount.current += 1
-    showToastMessage(CHAPPAL_TOASTS[idx])
+    noClickCount.current += 1
+    const count = noClickCount.current
+
+    if (count >= 5) {
+      setToastMsg('')
+      clearTimeout(toastTimer.current)
+      setFinalePhase('dissolve-out')
+      return
+    }
+
+    const toastIdx = Math.min(count - 3, CHAPPAL_TOASTS.length - 1)
+    showToastMessage(CHAPPAL_TOASTS[Math.max(0, toastIdx)])
     setChappalBurstKey((k) => k + 1)
 
     setIsWiggling(false)
@@ -119,9 +149,22 @@ function App() {
     })
   }
 
+  const handleTryAgain = () => {
+    clearTimeout(toastTimer.current)
+    clearTimeout(finaleTimer.current)
+    noClickCount.current = 0
+    setToastMsg('')
+    setFinalePhase('none')
+    setScreen('intro')
+  }
+
   const isIntro = screen === 'intro'
   const isAngry = screen === 'angry'
   const isChappal = screen === 'chappal'
+  const showCryingMedia =
+    finalePhase === 'reveal-media' ||
+    finalePhase === 'playing' ||
+    finalePhase === 'dissolve-end'
 
   return (
     <main className="page-shell">
@@ -404,9 +447,64 @@ function App() {
         )}
       </div>
 
+      {/* Bigger feminine toast */}
       {toastMsg && (
         <div className="chaos-toast" role="status" aria-live="polite">
           {toastMsg}
+        </div>
+      )}
+
+      {/* Full-screen crying scene revealed pixel by pixel */}
+      {showCryingMedia && (
+        <div className="crying-fullscreen" aria-label="Kamya tearing up holding her slipper">
+          <img
+            src={kamyaCryingMedia}
+            alt="Kamya tearing up holding a floral slipper"
+            className="crying-media"
+            draggable={false}
+          />
+        </div>
+      )}
+
+      {/* Pixel-by-pixel dissolve transitions */}
+      {finalePhase === 'dissolve-out' && (
+        <PixelDissolve
+          mode="fill"
+          duration={1000}
+          onComplete={() => setFinalePhase('reveal-media')}
+        />
+      )}
+      {finalePhase === 'reveal-media' && (
+        <PixelDissolve
+          mode="clear"
+          duration={1050}
+          onComplete={() => setFinalePhase('playing')}
+        />
+      )}
+      {finalePhase === 'dissolve-end' && (
+        <PixelDissolve
+          mode="fill"
+          duration={950}
+          onComplete={() => setFinalePhase('ended')}
+        />
+      )}
+
+      {/* Blank feminine ending screen */}
+      {finalePhase === 'ended' && (
+        <div className="ending-blank-screen" role="status" aria-live="polite">
+          <h1 className="ending-script">
+            Rula diya na usko...
+          </h1>
+          <span className="ending-flourish" aria-hidden="true">
+            🥺💗
+          </span>
+          <button
+            type="button"
+            className="ending-retry-btn"
+            onClick={handleTryAgain}
+          >
+            Try again 💗
+          </button>
         </div>
       )}
     </main>
