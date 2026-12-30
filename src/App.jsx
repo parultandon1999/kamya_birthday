@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import kamyaPhoto from './assets/kamya-cutout.webp'
+import kamyaAngryPhoto from './assets/kamya-angry.webp'
 import {
+  AngerVein,
+  AngryBurstRight,
+  AngrySteamFace,
   ButtonRays,
   CakeDoodle,
   CrownDoodle,
+  DoubleExclaim,
+  DoublePinkLine,
   DoubleSparkleBottom,
   DoubleSparkleTop,
   GiftDoodle,
@@ -12,6 +18,7 @@ import {
   MiniHeart,
   PointerCursor,
   SoftClouds,
+  StormScribble,
   SwashUnderline,
   YellowSparkle,
 } from './components/Doodles'
@@ -34,30 +41,56 @@ function makeConfettiBatch() {
   })
 }
 
+const STILL_NO_TOASTS = [
+  'Nice try... still not allowed 😤',
+  'Press the pink button, Kamya! 💗',
+  'Consequences incoming... 👀',
+]
+
 function App() {
+  const [screen, setScreen] = useState('intro')
   const [isWiggling, setIsWiggling] = useState(false)
   const [confetti, setConfetti] = useState([])
-  const [showToast, setShowToast] = useState(false)
+  const [toastMsg, setToastMsg] = useState('')
+  const stillNoCount = useRef(0)
   const toastTimer = useRef(null)
   const wiggleTimer = useRef(null)
 
   useEffect(() => {
+    // Preload & decode angry portrait so switching screens has zero flash
+    const img = new Image()
+    img.src = kamyaAngryPhoto
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {})
+    }
     return () => {
       clearTimeout(toastTimer.current)
       clearTimeout(wiggleTimer.current)
     }
   }, [])
 
-  const handleEnterChaos = () => {
-    setConfetti(makeConfettiBatch())
-    setShowToast(true)
+  const showToastMessage = (msg) => {
+    setToastMsg(msg)
     clearTimeout(toastTimer.current)
     toastTimer.current = setTimeout(() => {
-      setShowToast(false)
+      setToastMsg('')
     }, 2400)
   }
 
-  const handleBoringClick = () => {
+  const handleEnterChaos = () => {
+    setConfetti(makeConfettiBatch())
+    showToastMessage('Chaos unlocked! Page 2 coming soon 🎉')
+  }
+
+  const handleNoClick = () => {
+    setToastMsg('')
+    setScreen('angry')
+  }
+
+  const handleStillNoClick = () => {
+    const idx = stillNoCount.current % STILL_NO_TOASTS.length
+    stillNoCount.current += 1
+    showToastMessage(STILL_NO_TOASTS[idx])
     setIsWiggling(false)
     clearTimeout(wiggleTimer.current)
     requestAnimationFrame(() => {
@@ -66,96 +99,171 @@ function App() {
     })
   }
 
+  const isIntro = screen === 'intro'
+
   return (
     <main className="page-shell">
       <div className="poster-stage">
+        {/* Persistent exact background clouds (never re-mounts or flickers) */}
         <SoftClouds className="clouds-bg" />
 
-        {/* Top sparkles */}
-        <DoubleSparkleTop className="sparkle-top" />
+        {/* ——— Screen 1: Intro ("Hey, Kamya!") ——— */}
+        <section
+          className={`scene-layer${isIntro ? ' is-active' : ' is-hidden-intro'}`}
+          aria-hidden={!isIntro}
+          inert={!isIntro}
+        >
+          <DoubleSparkleTop className="sparkle-top" />
 
-        {/* Headline */}
-        <header className="hero-headline">
-          <h1>Hey, Kamya!</h1>
-        </header>
-        <SwashUnderline className="hero-underline" variant="hero" />
-        <HeroHeart className="hero-heart" />
+          <header className="hero-headline">
+            <h1>Hey, Kamya!</h1>
+          </header>
+          <SwashUnderline className="hero-underline" variant="hero" />
+          <HeroHeart className="hero-heart" />
 
-        {/* Left cake & right heart */}
-        <CakeDoodle className="cake-doodle" />
-        <MiniHeart className="right-heart" />
+          <CakeDoodle className="cake-doodle" />
+          <MiniHeart className="right-heart" />
 
-        {/* Subtitle */}
-        <div className="hero-subtitle">
-          <p>
-            Ready for your
-            <br />
-            <span className="sub-line-2">
-              birthday madness?{' '}
-              <span className="sub-emoji" aria-hidden="true">
-                👀
+          <div className="hero-subtitle">
+            <p>
+              Ready for your
+              <br />
+              <span className="sub-line-2">
+                birthday madness?{' '}
+                <span className="sub-emoji" aria-hidden="true">
+                  👀
+                </span>
+                <span aria-hidden="true">💗</span>
               </span>
-              <span aria-hidden="true">💗</span>
-            </span>
-          </p>
-        </div>
-        <SwashUnderline className="sub-underline" variant="sub" />
+            </p>
+          </div>
+          <SwashUnderline className="sub-underline" variant="sub" />
 
-        {/* Kamya portrait cutout (exact real photo) */}
-        <div className="kamya-wrap">
-          <img
-            src={kamyaPhoto}
-            alt="Kamya smiling and pointing down at the Enter the Chaos button"
-            className="kamya-photo"
-            draggable={false}
-          />
-        </div>
+          <div className="kamya-wrap">
+            <img
+              src={kamyaPhoto}
+              alt="Kamya smiling and pointing down at the Enter the Chaos button"
+              className="kamya-photo"
+              draggable={false}
+            />
+          </div>
 
-        {/* Hair doodles */}
-        <CrownDoodle className="crown-doodle" />
-        <HairBurstLines className="hair-burst" />
+          <CrownDoodle className="crown-doodle" />
+          <HairBurstLines className="hair-burst" />
 
-        {/* Primary button */}
-        <div className="chaos-zone">
-          <ButtonRays className="btn-rays-left" side="left" />
-          <button
-            type="button"
-            className="chaos-btn"
-            onClick={handleEnterChaos}
-          >
-            <span>ENTER THE CHAOS</span>
-            <YellowSparkle className="chaos-btn-sparkle" />
-          </button>
-          <ButtonRays className="btn-rays-right" side="right" />
-          <PointerCursor className="pointer-cursor" />
-        </div>
+          <div className="chaos-zone">
+            <ButtonRays className="btn-rays-left" side="left" />
+            <button
+              type="button"
+              className="chaos-btn"
+              onClick={handleEnterChaos}
+            >
+              <span>ENTER THE CHAOS</span>
+              <YellowSparkle className="chaos-btn-sparkle" />
+            </button>
+            <ButtonRays className="btn-rays-right" side="right" />
+            <PointerCursor className="pointer-cursor" />
+          </div>
 
-        {/* Secondary button */}
-        <div className="boring-zone">
-          <button
-            type="button"
-            className={`boring-btn${isWiggling ? ' is-wiggling' : ''}`}
-            onClick={handleBoringClick}
-          >
-            No
-          </button>
-        </div>
+          <div className="boring-zone">
+            <button
+              type="button"
+              className="boring-btn"
+              onClick={handleNoClick}
+            >
+              No
+            </button>
+          </div>
 
-        {/* Lower doodles */}
-        <YellowSparkle className="sparkle-lower-left" />
-        <MiniHeart className="heart-lower-left" />
-        <DoubleSparkleBottom className="sparkle-lower-right" />
-        <GiftDoodle className="gift-doodle" />
+          <YellowSparkle className="sparkle-lower-left" />
+          <MiniHeart className="heart-lower-left" />
+          <DoubleSparkleBottom className="sparkle-lower-right" />
+          <GiftDoodle className="gift-doodle" />
 
-        {/* Footer note */}
-        <footer className="footer-note">
-          <p>
-            Psst... there&apos;s cake, cringe, and
-            <br />
-            a whole lot of you inside. <span aria-hidden="true">💗🎉</span>
-          </p>
-        </footer>
-        <SwashUnderline className="footer-underline" variant="footer" />
+          <footer className="footer-note">
+            <p>
+              Psst... there&apos;s cake, cringe, and
+              <br />
+              a whole lot of you inside. <span aria-hidden="true">💗🎉</span>
+            </p>
+          </footer>
+          <SwashUnderline className="footer-underline" variant="footer" />
+        </section>
+
+        {/* ——— Screen 2: Angry Reaction ("EXCUSE ME????") ——— */}
+        <section
+          className={`scene-layer${!isIntro ? ' is-active' : ' is-hidden-angry'}`}
+          aria-hidden={isIntro}
+          inert={isIntro}
+        >
+          <AngerVein className="angry-vein-top" />
+
+          <header className="angry-headline">
+            <h1>EXCUSE ME????</h1>
+          </header>
+          <DoublePinkLine className="angry-underline" />
+
+          <AngrySteamFace className="angry-steam-face" />
+
+          <div className="angry-subtitle">
+            <p>
+              You really said <span className="no-highlight">NO</span>
+              <br />
+              to my birthday?!
+            </p>
+          </div>
+          <DoublePinkLine className="angry-sub-underline" />
+
+          <CrownDoodle className="angry-crown" />
+          <StormScribble className="angry-scribble" />
+          <DoubleExclaim className="angry-exclaim" />
+          <AngryBurstRight className="angry-burst-right" />
+
+          <div className="kamya-angry-wrap">
+            <img
+              src={kamyaAngryPhoto}
+              alt="Kamya with arms crossed looking hilariously grumpy"
+              className="kamya-angry-photo"
+              draggable={false}
+            />
+          </div>
+
+          <div className="angry-primary-zone">
+            <ButtonRays className="btn-rays-left angry-rays-left" side="left" />
+            <button
+              type="button"
+              className="chaos-btn angry-join-btn"
+              onClick={handleEnterChaos}
+            >
+              <span>Okayy I&apos;ll join...</span>
+              <span className="emoji-plain" aria-hidden="true">🙄💗</span>
+            </button>
+            <ButtonRays className="btn-rays-right angry-rays-right" side="right" />
+          </div>
+
+          <div className="angry-secondary-zone">
+            <button
+              type="button"
+              className={`still-no-btn${isWiggling ? ' is-wiggling' : ''}`}
+              onClick={handleStillNoClick}
+            >
+              No, I still won&apos;t.{' '}
+              <span className="emoji-plain" aria-hidden="true">😤</span>
+            </button>
+          </div>
+
+          <footer className="angry-footer">
+            <p>
+              <span className="angry-footer-wash">
+                Try saying no again...
+                <br />
+                if you&apos;re ready for the consequences.{' '}
+                <span className="emoji-plain" aria-hidden="true">😉</span>
+              </span>
+            </p>
+          </footer>
+          <DoublePinkLine className="angry-footer-line" />
+        </section>
 
         {/* Interactive celebration burst */}
         {confetti.length > 0 && (
@@ -176,9 +284,9 @@ function App() {
         )}
       </div>
 
-      {showToast && (
+      {toastMsg && (
         <div className="chaos-toast" role="status" aria-live="polite">
-          Chaos unlocked! Page 2 coming soon 🎉
+          {toastMsg}
         </div>
       )}
     </main>

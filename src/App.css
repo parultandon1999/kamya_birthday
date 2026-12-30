@@ -1,11 +1,12 @@
 .page-shell {
   min-height: 100dvh;
   width: 100%;
+  max-width: 100vw;
   display: flex;
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at 50% 25%, #ffe6ed 0%, #fddee6 65%, #f9d1df 100%);
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* Exact 941:1671 mobile poster stage, scaled seamlessly with cqi units */
@@ -703,6 +704,386 @@
   100% {
     opacity: 1;
     transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* ——— Smooth GPU Scene Layers (shared persistent background/clouds) ——— */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: clip;
+  will-change: opacity, transform;
+  transform-origin: 50% 48%;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+.scene-layer.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.scene-layer.is-hidden-intro {
+  opacity: 0;
+  transform: translate3d(0, -1.8cqi, 0) scale(0.955) rotate(-1.2deg);
+  pointer-events: none;
+}
+
+.scene-layer.is-hidden-angry {
+  opacity: 0;
+  transform: translate3d(0, 2.4cqi, 0) scale(0.96) rotate(1deg);
+  pointer-events: none;
+}
+
+/* ——— Angry ("No") Screen Styles ——— */
+.angry-vein-top {
+  position: absolute;
+  left: 6.2%;
+  top: 2.8%;
+  width: 11.2%;
+  z-index: 5;
+  transform: rotate(-10deg);
+  pointer-events: none;
+  animation: vein-pulse 1.5s ease-in-out infinite;
+}
+
+.angry-headline {
+  position: absolute;
+  top: 7.4%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 5;
+  transform: rotate(-7.5deg);
+  pointer-events: none;
+}
+
+.angry-headline h1 {
+  margin: 0;
+  font-size: 8.5cqi;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #530a24;
+  white-space: nowrap;
+  padding-left: 0;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.angry-underline {
+  position: absolute;
+  left: 27%;
+  top: 14.3%;
+  width: 40%;
+  z-index: 4;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.angry-steam-face {
+  position: absolute;
+  left: 81%;
+  top: 8.2%;
+  width: 15%;
+  z-index: 5;
+  pointer-events: none;
+  animation: angry-bob 3.2s ease-in-out infinite;
+}
+
+.angry-subtitle {
+  position: absolute;
+  top: 17.5%;
+  left: 2.5%;
+  width: 58%;
+  text-align: center;
+  z-index: 5;
+  transform: rotate(-9.5deg);
+  pointer-events: none;
+}
+
+.angry-subtitle p {
+  margin: 0;
+  font-size: 5.1cqi;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #5e0e2b;
+  white-space: nowrap;
+}
+
+.no-highlight {
+  display: inline-block;
+  padding: 0 1.8cqi;
+  margin: 0 0.3cqi;
+  color: #4b071f;
+  font-weight: 800;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 118, 179, 0.35) 0%,
+    rgba(255, 102, 171, 0.85) 14%,
+    rgba(255, 108, 174, 0.9) 86%,
+    rgba(255, 118, 179, 0.3) 100%
+  );
+  border-radius: 1.6cqi 2.2cqi 1.4cqi 2.4cqi;
+  transform: rotate(-2deg);
+}
+
+.angry-sub-underline {
+  position: absolute;
+  left: 16%;
+  top: 26.8%;
+  width: 31%;
+  z-index: 4;
+  transform: rotate(-8.5deg);
+  pointer-events: none;
+}
+
+.angry-crown {
+  position: absolute;
+  left: 61.5%;
+  top: 17%;
+  width: 15.2%;
+  z-index: 6;
+  pointer-events: none;
+  animation: crown-float 3.2s ease-in-out infinite;
+}
+
+.angry-scribble {
+  position: absolute;
+  left: 16.5%;
+  top: 29.8%;
+  width: 16.8%;
+  z-index: 4;
+  pointer-events: none;
+  animation: scribble-spin 5s ease-in-out infinite;
+}
+
+.angry-exclaim {
+  position: absolute;
+  left: 9.8%;
+  top: 39.2%;
+  width: 12.6%;
+  z-index: 5;
+  pointer-events: none;
+  animation: exclaim-shake 2.4s ease-in-out infinite;
+}
+
+.angry-burst-right {
+  position: absolute;
+  left: 81.8%;
+  top: 25.8%;
+  width: 11.8%;
+  z-index: 5;
+  pointer-events: none;
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+/* Exact crop bounds: x=95..885 (left 10.08%, width 83.86%), y=352..1158 (top 21.08%) */
+.kamya-angry-wrap {
+  position: absolute;
+  left: 10.08%;
+  top: 21.08%;
+  width: 83.86%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.kamya-angry-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: angry-breathe 3.8s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+.angry-primary-zone {
+  position: absolute;
+  top: 67.6%;
+  left: 0;
+  width: 100%;
+  height: 10.4%;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.angry-join-btn {
+  width: 72%;
+  height: 88%;
+  font-size: 5.05cqi;
+  font-style: italic;
+  gap: 1.2cqi;
+}
+
+.angry-rays-left {
+  left: 4.5%;
+  width: 7%;
+}
+
+.angry-rays-right {
+  right: 4.5%;
+  width: 7%;
+}
+
+.angry-secondary-zone {
+  position: absolute;
+  top: 78.6%;
+  left: 0;
+  width: 100%;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+}
+
+.still-no-btn {
+  width: 61%;
+  min-height: 11.8cqi;
+  padding: 1.8cqi 3.2cqi;
+  border-radius: 999px;
+  border: 0.72cqi solid #b82c70;
+  background: linear-gradient(180deg, #fff5f2 0%, #fde8e5 100%);
+  color: #530a24;
+  font-family: inherit;
+  font-size: 4.65cqi;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 0.9cqi rgba(255, 255, 255, 0.72),
+    0 0.9cqi 2.2cqi rgba(184, 44, 112, 0.14);
+  transition: transform 0.18s cubic-bezier(0.22, 1.45, 0.36, 1);
+}
+
+.still-no-btn:hover {
+  transform: scale(1.03);
+}
+
+.still-no-btn:active {
+  transform: scale(0.95);
+}
+
+.still-no-btn:focus-visible {
+  outline: 0.6cqi solid #530a24;
+  outline-offset: 1cqi;
+}
+
+.still-no-btn.is-wiggling {
+  animation: boring-nope 0.46s ease;
+}
+
+.emoji-plain {
+  font-style: normal;
+  display: inline-block;
+}
+
+.angry-footer {
+  position: absolute;
+  top: 88.2%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 84%;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.angry-footer p {
+  margin: 0;
+  font-size: 3.65cqi;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.42;
+  color: #5d0e2a;
+}
+
+.angry-footer-wash {
+  display: inline-block;
+  padding: 0.5cqi 2.6cqi;
+  border-radius: 2cqi;
+  background: rgba(255, 192, 220, 0.55);
+}
+
+.angry-footer-line {
+  position: absolute;
+  left: 38%;
+  top: 94.8%;
+  width: 24%;
+  z-index: 4;
+  transform: rotate(-1.5deg);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.steam-puff {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: steam-float 1.9s ease-in-out infinite;
+}
+
+@keyframes vein-pulse {
+  0%, 100% {
+    transform: rotate(-10deg) scale(1);
+  }
+  50% {
+    transform: rotate(-10deg) scale(1.13);
+  }
+}
+
+@keyframes angry-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-0.9cqi) rotate(9deg);
+  }
+}
+
+@keyframes scribble-spin {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.04);
+  }
+}
+
+@keyframes exclaim-shake {
+  0%, 72%, 100% {
+    transform: rotate(-18deg) translateY(0);
+  }
+  78% {
+    transform: rotate(-14deg) translateY(-0.7cqi);
+  }
+  84% {
+    transform: rotate(-22deg) translateY(0);
+  }
+  90% {
+    transform: rotate(-16deg) translateY(-0.4cqi);
+  }
+}
+
+@keyframes angry-breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.45cqi);
+  }
+}
+
+@keyframes steam-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(2px, -3px) scale(1.1);
+    opacity: 0.85;
   }
 }
 

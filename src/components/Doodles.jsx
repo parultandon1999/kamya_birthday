@@ -496,3 +496,212 @@ export function SoftClouds({ className = '' }) {
     </svg>
   )
 }
+
+/* ——— Angry / "No" Screen Doodles ——— */
+
+export function AngerVein({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 112 108"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M22 44C36 42 44 33 42 18"
+        stroke="#ff3d8f"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M66 14C64 29 72 39 88 38"
+        stroke="#ff3d8f"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M94 64C78 62 70 72 74 88"
+        stroke="#ff3d8f"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M46 92C48 76 38 66 22 70"
+        stroke="#ff3d8f"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function AngrySteamFace({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 176 168"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Steam puff */}
+      <path
+        className="steam-puff"
+        d="M114 44C122 36 121 20 133 14C144 8 158 14 159 27C160 37 151 46 140 46C132 46 124 44 114 44Z"
+        stroke="#6b1434"
+        strokeWidth="6.5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        fill="#fff5f8"
+      />
+      {/* Head circle */}
+      <circle
+        cx="72"
+        cy="98"
+        r="52"
+        stroke="#6b1434"
+        strokeWidth="7.5"
+        fill="rgba(255, 240, 246, 0.55)"
+      />
+      {/* Furrowed eyebrows */}
+      <path
+        d="M43 79L63 90"
+        stroke="#6b1434"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M101 76L82 89"
+        stroke="#6b1434"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      {/* Eyes */}
+      <circle cx="53" cy="94" r="5" fill="#6b1434" />
+      <circle cx="91" cy="93" r="5" fill="#6b1434" />
+      {/* Grumpy frown */}
+      <path
+        d="M49 124C61 108 86 108 96 123"
+        stroke="#6b1434"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function StormScribble({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 184 184"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M28 52C64 12 138 14 146 50C154 88 86 112 46 92C12 74 22 36 62 32C112 28 148 56 132 90C118 118 76 126 60 106C46 88 68 62 102 68C136 74 142 110 118 134C102 150 82 146 78 132C74 116 96 106 122 118C144 128 154 150 146 168"
+        stroke="#6b1434"
+        strokeWidth="6.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function DoubleExclaim({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 128 140"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* First exclamation */}
+      <path
+        d="M24 22L44 15L58 84L44 89L24 22Z"
+        stroke="#6b1434"
+        strokeWidth="7"
+        strokeLinejoin="round"
+        fill="rgba(255, 240, 246, 0.45)"
+      />
+      <circle
+        cx="54"
+        cy="112"
+        r="11"
+        stroke="#6b1434"
+        strokeWidth="7"
+        fill="rgba(255, 240, 246, 0.45)"
+      />
+      {/* Second exclamation */}
+      <path
+        d="M68 12L89 12L84 82L70 81L68 12Z"
+        stroke="#6b1434"
+        strokeWidth="7"
+        strokeLinejoin="round"
+        fill="rgba(255, 240, 246, 0.45)"
+      />
+      <circle
+        cx="77"
+        cy="106"
+        r="11"
+        stroke="#6b1434"
+        strokeWidth="7"
+        fill="rgba(255, 240, 246, 0.45)"
+      />
+    </svg>
+  )
+}
+
+export function AngryBurstRight({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M22 40L44 14"
+        stroke="#6b1434"
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
+      <path
+        d="M42 64L84 44"
+        stroke="#6b1434"
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
+      <path
+        d="M36 92L92 98"
+        stroke="#6b1434"
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function DoublePinkLine({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 360 44"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 24C120 16 232 10 348 12"
+        stroke="#ff4c9c"
+        strokeWidth="6.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M48 34C144 26 236 22 316 24"
+        stroke="#ff8ec1"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
