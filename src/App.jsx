@@ -137,6 +137,53 @@ function App() {
     }
   }, [])
 
+  // Best-effort navigation & accidental refresh guard
+  useEffect(() => {
+    const pushGuard = () => {
+      try {
+        window.history.pushState({ kamyaGuard: true }, '', window.location.href)
+      } catch {
+        // Ignore restricted history API errors
+      }
+    }
+
+    if (!window.history.state?.kamyaGuard) {
+      pushGuard()
+    }
+
+    const onPopState = () => {
+      pushGuard()
+    }
+
+    const onKeyDown = (e) => {
+      const key = e.key?.toLowerCase()
+      const isRefreshKey =
+        e.key === 'F5' || ((e.ctrlKey || e.metaKey) && key === 'r')
+      const isHistoryKey =
+        (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) ||
+        ((e.ctrlKey || e.metaKey) && (e.key === '[' || e.key === ']'))
+      if (isRefreshKey || isHistoryKey) {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    }
+
+    const onBeforeUnload = (e) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+
+    window.addEventListener('popstate', onPopState)
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('beforeunload', onBeforeUnload)
+
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('beforeunload', onBeforeUnload)
+    }
+  }, [])
+
   // Sync live mute toggle with welcome video audio & ref
   useEffect(() => {
     mutedRef.current = muted
