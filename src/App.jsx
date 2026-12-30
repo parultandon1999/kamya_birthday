@@ -84,15 +84,19 @@ function App() {
     }
   }, [])
 
-  // Advance after the real GIF plays its full 3.0s (30 frames @ 100ms) loop
+  // Fire pixel-by-pixel fade-out right before the 4200ms GIF loop ends (4120ms from mount)
   useEffect(() => {
-    if (finalePhase === 'playing') {
+    if (finalePhase === 'reveal-media') {
       clearTimeout(finaleTimer.current)
       finaleTimer.current = setTimeout(() => {
         setFinalePhase('dissolve-end')
-      }, 3100)
+      }, 4120)
     }
-    return () => clearTimeout(finaleTimer.current)
+    return () => {
+      if (finalePhase === 'none' || finalePhase === 'ended') {
+        clearTimeout(finaleTimer.current)
+      }
+    }
   }, [finalePhase])
 
   const showToastMessage = (msg) => {
@@ -456,21 +460,19 @@ function App() {
         </div>
       )}
 
-      {/* Full-screen crying GIF revealed pixel by pixel (cropped cleanly: no black bars, no corner star) */}
+      {/* True full-screen crying GIF (no black bars, no corner star) */}
       {showCryingMedia && (
         <div
           className="crying-fullscreen"
           aria-label="Kamya tearing up holding her slipper"
         >
-          <div className="crying-gif-crop">
-            <img
-              key={`fg-${gifRunKey}`}
-              src={kamyaCryingGif}
-              alt="Kamya tearing up holding a floral slipper"
-              className="crying-gif-img"
-              draggable={false}
-            />
-          </div>
+          <img
+            key={`fg-${gifRunKey}`}
+            src={kamyaCryingGif}
+            alt="Kamya tearing up holding a floral slipper"
+            className="crying-gif-img"
+            draggable={false}
+          />
         </div>
       )}
 
@@ -478,21 +480,21 @@ function App() {
       {finalePhase === 'dissolve-out' && (
         <PixelDissolve
           mode="fill"
-          duration={1000}
+          duration={950}
           onComplete={() => setFinalePhase('reveal-media')}
         />
       )}
       {finalePhase === 'reveal-media' && (
         <PixelDissolve
           mode="clear"
-          duration={1050}
+          duration={750}
           onComplete={() => setFinalePhase('playing')}
         />
       )}
       {finalePhase === 'dissolve-end' && (
         <PixelDissolve
           mode="fill"
-          duration={950}
+          duration={900}
           onComplete={() => setFinalePhase('ended')}
         />
       )}

@@ -1037,58 +1037,24 @@
   width: 100vw;
   height: 100dvh;
   z-index: 70;
-  background: linear-gradient(
-    180deg,
-    #e5cbb6 0%,
-    #e0c6af 45%,
-    #dec3ad 72%,
-    #ddb5be 100%
-  );
+  background-color: #e0c6af;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-/* Soft ambient tint (no dark blurred hair band above her head) */
-.crying-ambient-bg {
-  display: none;
-}
-
-/* Exact mathematical crop window for 640x360 GIF:
-   Hides top/bottom black bars (y=0..17, 342..360) AND far-right star (x=550..640)
-   while keeping Kamya's face, floral chappal, and outstretched hand fully visible. */
-.crying-gif-crop {
-  position: relative;
-  width: 100vw;
-  max-width: 560px;
-  aspect-ratio: 480 / 325;
-  overflow: hidden;
-  z-index: 2;
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    #000 12%,
-    #000 88%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    transparent 0%,
-    #000 12%,
-    #000 88%,
-    transparent 100%
-  );
-}
-
+/* True edge-to-edge full-screen GIF (no black bars, no corner star).
+   Scaling height to 112dvh pushes top/bottom black bars (y=0..17, 342..360)
+   completely off-screen; centering on Kamya keeps the far-right star (x=90%)
+   far outside the mobile viewport. */
 .crying-gif-img {
   position: absolute;
-  width: 133.33%;
-  height: 110.77%;
-  left: -14.58%;
-  top: -5.23%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(124vw, calc(112dvh * 640 / 360));
+  height: max(112dvh, calc(124vw * 360 / 640));
   max-width: none;
   display: block;
+  object-fit: cover;
 }
 
 /* Subtle shimmering tear-drop accents over the crying still/GIF */
