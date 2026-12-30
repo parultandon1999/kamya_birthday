@@ -68,14 +68,16 @@ function App() {
   const finaleTimer = useRef(null)
 
   useEffect(() => {
-    // Preload & decode all media so transitions have zero flash
-    ;[kamyaAngryPhoto, kamyaChappalPhoto, kamyaCryingGif].forEach((src) => {
+    // Preload & decode static portraits so transitions have zero flash
+    ;[kamyaAngryPhoto, kamyaChappalPhoto].forEach((src) => {
       const img = new Image()
       img.src = src
       if (typeof img.decode === 'function') {
         img.decode().catch(() => {})
       }
     })
+    // Warm HTTP cache for the play-once GIF without triggering its animation clock early
+    fetch(kamyaCryingGif).catch(() => {})
     return () => {
       clearTimeout(toastTimer.current)
       clearTimeout(wiggleTimer.current)
@@ -84,13 +86,13 @@ function App() {
     }
   }, [])
 
-  // Fire pixel-by-pixel fade-out right before the 4200ms GIF loop ends (4120ms from mount)
+  // Start pixel-by-pixel fade-out right as the 4200ms play-once GIF finishes on its final frame
   useEffect(() => {
     if (finalePhase === 'reveal-media') {
       clearTimeout(finaleTimer.current)
       finaleTimer.current = setTimeout(() => {
         setFinalePhase('dissolve-end')
-      }, 4120)
+      }, 4250)
     }
     return () => {
       if (finalePhase === 'none' || finalePhase === 'ended') {
@@ -499,21 +501,15 @@ function App() {
         />
       )}
 
-      {/* Blank feminine ending screen */}
+      {/* Blank ending screen — Try Again only */}
       {finalePhase === 'ended' && (
         <div className="ending-blank-screen" role="status" aria-live="polite">
-          <h1 className="ending-script">
-            Rula diya na usko...
-          </h1>
-          <span className="ending-flourish" aria-hidden="true">
-            🥺💗
-          </span>
           <button
             type="button"
             className="ending-retry-btn"
             onClick={handleTryAgain}
           >
-            Try again 💗
+            Try Again
           </button>
         </div>
       )}

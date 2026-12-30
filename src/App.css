@@ -1118,19 +1118,19 @@
 }
 
 .ending-retry-btn {
-  padding: 12px 28px;
+  padding: 16px 42px;
   border-radius: 999px;
-  border: 2px solid #d44d87;
+  border: 2.5px solid #d44d87;
   background: linear-gradient(180deg, #fff8fb 0%, #ffdbe9 100%);
   color: #6b1035;
   font-family: 'Playpen Sans', sans-serif;
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.78),
-    0 6px 18px rgba(180, 42, 102, 0.16);
-  animation: ending-fade-rise 1s 0.55s cubic-bezier(0.22, 1.12, 0.36, 1) both;
+    0 0 0 5px rgba(255, 255, 255, 0.82),
+    0 8px 22px rgba(180, 42, 102, 0.18);
+  animation: ending-fade-rise 0.9s cubic-bezier(0.22, 1.12, 0.36, 1) both;
   transition: transform 0.18s ease;
 }
 
