@@ -17,29 +17,6 @@ import {
 } from './components/Doodles'
 import './App.css'
 
-const BORING_REPLIES = [
-  <>
-    No, I&apos;d rather
-    <br />
-    be boring. <span aria-hidden="true">🙄</span>
-  </>,
-  <>
-    Nice try!
-    <br />
-    Not allowed. <span aria-hidden="true">😏</span>
-  </>,
-  <>
-    Nope! Press the
-    <br />
-    pink button! <span aria-hidden="true">🎂</span>
-  </>,
-  <>
-    Kamya pls...
-    <br />
-    choose chaos. <span aria-hidden="true">💗</span>
-  </>,
-]
-
 const CONFETTI_COLORS = ['#ff2d8b', '#ffe45e', '#ffffff', '#ff75b5', '#6b1434']
 
 function makeConfettiBatch() {
@@ -58,7 +35,6 @@ function makeConfettiBatch() {
 }
 
 function App() {
-  const [boringStep, setBoringStep] = useState(0)
   const [isWiggling, setIsWiggling] = useState(false)
   const [confetti, setConfetti] = useState([])
   const [showToast, setShowToast] = useState(false)
@@ -82,7 +58,6 @@ function App() {
   }
 
   const handleBoringClick = () => {
-    setBoringStep((prev) => (prev + 1) % BORING_REPLIES.length)
     setIsWiggling(false)
     clearTimeout(wiggleTimer.current)
     requestAnimationFrame(() => {
@@ -162,7 +137,7 @@ function App() {
             className={`boring-btn${isWiggling ? ' is-wiggling' : ''}`}
             onClick={handleBoringClick}
           >
-            {BORING_REPLIES[boringStep]}
+            No
           </button>
         </div>
 

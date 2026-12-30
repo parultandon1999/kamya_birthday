@@ -372,10 +372,10 @@
   animation: cursor-tap 2.2s 1s ease-in-out infinite;
 }
 
-/* ——— Secondary Button: No, I'd rather be boring. ——— */
+/* ——— Secondary Button: No ——— */
 .boring-zone {
   position: absolute;
-  top: 77.2%;
+  top: 77.6%;
   left: 0;
   width: 100%;
   z-index: 7;
@@ -385,22 +385,23 @@
 }
 
 .boring-btn {
-  width: 53.5%;
-  min-height: 14.5cqi;
-  padding: 1.8cqi 3.2cqi;
+  width: 34%;
+  min-height: 12.2cqi;
+  padding: 1.8cqi 3.6cqi;
   border-radius: 999px;
-  border: 0.7cqi solid #b82c70;
-  background: linear-gradient(180deg, #fff3f0 0%, #fde9e5 100%);
-  color: #530a24;
+  border: 0.75cqi solid #8f1111;
+  background: linear-gradient(180deg, #ff4d4d 0%, #e62626 58%, #cc1818 100%);
+  color: #ffffff;
   font-family: inherit;
-  font-size: 4.55cqi;
-  font-weight: 700;
-  line-height: 1.24;
+  font-size: 5cqi;
+  font-weight: 800;
+  line-height: 1;
   text-align: center;
   cursor: pointer;
   box-shadow:
-    0 0 0 0.9cqi rgba(255, 255, 255, 0.6),
-    0 0.9cqi 2.2cqi rgba(184, 44, 112, 0.14);
+    0 0 0 1cqi rgba(255, 255, 255, 0.85),
+    0 1cqi 2.4cqi rgba(180, 20, 20, 0.25),
+    inset 0 0.6cqi 0 rgba(255, 175, 175, 0.45);
   transition: transform 0.25s cubic-bezier(0.22, 1.5, 0.36, 1), background-color 0.2s ease;
 }
 
