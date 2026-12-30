@@ -738,6 +738,284 @@
   pointer-events: none;
 }
 
+.scene-layer.is-hidden-chappal {
+  opacity: 0;
+  transform: translate3d(0, 2.8cqi, 0) scale(0.95) rotate(-1.5deg);
+  pointer-events: none;
+}
+
+/* ——— Screen 3: Chappal Warning Styles ——— */
+.chappal-sub {
+  width: 56%;
+}
+
+.chappal-crown {
+  position: absolute;
+  left: 60%;
+  top: 16.5%;
+  width: 14.5%;
+  z-index: 6;
+  pointer-events: none;
+  animation: crown-float 3s ease-in-out infinite;
+}
+
+.chappal-scribble {
+  position: absolute;
+  left: 4.5%;
+  top: 30%;
+  width: 12.2%;
+  z-index: 4;
+  pointer-events: none;
+  animation: scribble-spin 4.2s ease-in-out infinite;
+}
+
+.chappal-swing-lines {
+  position: absolute;
+  left: 19%;
+  top: 28.8%;
+  width: 8%;
+  z-index: 5;
+  pointer-events: none;
+  animation: swing-pulse 1.6s ease-in-out infinite;
+}
+
+.chappal-burst-right {
+  position: absolute;
+  left: 80.5%;
+  top: 24.5%;
+  width: 11.4%;
+  z-index: 5;
+  pointer-events: none;
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.chappal-exclaim {
+  position: absolute;
+  left: 84.5%;
+  top: 36.2%;
+  width: 10.6%;
+  z-index: 5;
+  pointer-events: none;
+  animation: exclaim-shake-right 2.1s ease-in-out infinite;
+}
+
+/* Exact crop bounds: x=0..900 (left 0%, width 95.54%), y=350..1125 (top 20.96%) */
+.kamya-chappal-wrap {
+  position: absolute;
+  left: 0;
+  top: 20.96%;
+  width: 95.54%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.kamya-chappal-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 42% 65%;
+  animation: chappal-ready 3.2s ease-in-out infinite;
+}
+
+.chappal-banner-zone {
+  position: absolute;
+  top: 66.2%;
+  left: 0;
+  width: 100%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chappal-banner-pill {
+  max-width: 78%;
+  padding: 1.5cqi 3.6cqi;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 252, 253, 0.96) 0%,
+    rgba(255, 245, 248, 0.92) 72%,
+    rgba(255, 240, 246, 0.3) 100%
+  );
+  border-radius: 3.4cqi;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 0 2.5cqi rgba(255, 255, 255, 0.85);
+}
+
+.chappal-banner-pill p {
+  margin: 0;
+  font-family: 'Noto Sans Devanagari', 'Playpen Sans', sans-serif;
+  font-size: 4.85cqi;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #530a24;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.chappal-rays-left {
+  left: 2.2%;
+  width: 6.8%;
+}
+
+.chappal-rays-right {
+  right: 2.2%;
+  width: 6.8%;
+}
+
+.banner-chappal-icon {
+  display: inline-block;
+  width: 5.4cqi;
+  height: 5.4cqi;
+  vertical-align: -1cqi;
+  margin-left: 0.6cqi;
+  transform: rotate(-18deg);
+}
+
+.chappal-primary-zone {
+  position: absolute;
+  top: 73.6%;
+  left: 0;
+  width: 100%;
+  height: 8.4%;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chappal-join-btn {
+  width: 72%;
+  height: 88%;
+  font-family: 'Noto Sans Devanagari', 'Playpen Sans', sans-serif;
+  font-size: 4.55cqi;
+  font-weight: 700;
+  gap: 1.2cqi;
+}
+
+.chappal-secondary-zone {
+  position: absolute;
+  top: 83.4%;
+  left: 0;
+  width: 100%;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+}
+
+.chappal-still-no-btn {
+  width: 62%;
+  min-height: 10.6cqi;
+  padding: 1.6cqi 3cqi;
+  font-family: 'Noto Sans Devanagari', 'Playpen Sans', sans-serif;
+  font-size: 4.4cqi;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.chappal-footer {
+  position: absolute;
+  top: 90.4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86%;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.chappal-footer p {
+  margin: 0;
+  font-family: 'Noto Sans Devanagari', 'Playpen Sans', sans-serif;
+  font-size: 3.45cqi;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #5d0e2a;
+}
+
+.chappal-footer-line {
+  position: absolute;
+  left: 38%;
+  top: 97.1%;
+  width: 24%;
+  z-index: 4;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.flying-chappal {
+  position: absolute;
+  left: 18%;
+  top: 34%;
+  width: 22cqi;
+  height: 22cqi;
+  z-index: 30;
+  pointer-events: none;
+  animation: chappal-fly 0.78s cubic-bezier(0.22, 0.9, 0.32, 1) forwards;
+}
+
+.poster-stage.is-bonking {
+  animation: stage-bonk 0.38s ease;
+}
+
+@keyframes chappal-ready {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.45cqi) rotate(-1.2deg);
+  }
+}
+
+@keyframes swing-pulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-0.8cqi, -0.5cqi) scale(1.1);
+  }
+}
+
+@keyframes exclaim-shake-right {
+  0%, 72%, 100% {
+    transform: rotate(10deg) translateY(0);
+  }
+  78% {
+    transform: rotate(15deg) translateY(-0.7cqi);
+  }
+  84% {
+    transform: rotate(6deg) translateY(0);
+  }
+  90% {
+    transform: rotate(12deg) translateY(-0.4cqi);
+  }
+}
+
+@keyframes chappal-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.8);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(28cqi, 10cqi) rotate(320deg) scale(2.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(48cqi, 24cqi) rotate(540deg) scale(2.5);
+  }
+}
+
+@keyframes stage-bonk {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2.2cqi, 1.2cqi) rotate(-1.2deg); }
+  45% { transform: translate(2.4cqi, -1.2cqi) rotate(1.2deg); }
+  70% { transform: translate(-1.2cqi, 0.6cqi) rotate(-0.6deg); }
+  100% { transform: translate(0, 0); }
+}
+
 /* ——— Angry ("No") Screen Styles ——— */
 .angry-vein-top {
   position: absolute;

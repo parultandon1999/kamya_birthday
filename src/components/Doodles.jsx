@@ -705,3 +705,72 @@ export function DoublePinkLine({ className = '' }) {
     </svg>
   )
 }
+
+export function ChappalSwingLines({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 88 96"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M52 12C34 26 22 46 18 70"
+        stroke="#6b1434"
+        strokeWidth="4.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M72 26C56 40 44 58 40 80"
+        stroke="#6b1434"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+export function ChappalIcon({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Flip-flop sole */}
+      <path
+        d="M19 10C28 5 41 11 45 23C48 33 45 45 38 52C31 59 19 57 15 48C11 39 10 15 19 10Z"
+        fill="#f7c8d6"
+        stroke="#6b1434"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      {/* Sole inner pattern line */}
+      <path
+        d="M22 15C29 12 37 16 40 25C42 33 40 42 34 48C29 53 21 51 18 45C15 38 15 19 22 15Z"
+        fill="#fde5ec"
+      />
+      {/* Cute floral dot */}
+      <circle cx="29" cy="40" r="3" fill="#ff7db5" />
+      <circle cx="24" cy="43" r="2" fill="#ffa3cb" />
+      <circle cx="34" cy="36" r="2" fill="#ffa3cb" />
+      {/* V-strap */}
+      <path
+        d="M16 33C21 25 25 21 28 19C32 21 37 25 43 32"
+        stroke="#d96b90"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16 33C21 25 25 21 28 19C32 21 37 25 43 32"
+        stroke="#6b1434"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="28" cy="19" r="3" fill="#6b1434" />
+    </svg>
+  )
+}

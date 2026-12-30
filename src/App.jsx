@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import kamyaPhoto from './assets/kamya-cutout.webp'
 import kamyaAngryPhoto from './assets/kamya-angry.webp'
+import kamyaChappalPhoto from './assets/kamya-chappal.webp'
 import {
   AngerVein,
   AngryBurstRight,
   AngrySteamFace,
   ButtonRays,
   CakeDoodle,
+  ChappalIcon,
+  ChappalSwingLines,
   CrownDoodle,
   DoubleExclaim,
   DoublePinkLine,
@@ -41,31 +44,37 @@ function makeConfettiBatch() {
   })
 }
 
-const STILL_NO_TOASTS = [
-  'Nice try... still not allowed 😤',
-  'Press the pink button, Kamya! 💗',
-  'Consequences incoming... 👀',
+const CHAPPAL_TOASTS = [
+  'ले, खा चप्पल! 😤',
+  'अरे मान जाओ यार! 🥺',
+  'पिंक बटन दबाओ, चप्पल मत खाओ! 😠',
 ]
 
 function App() {
   const [screen, setScreen] = useState('intro')
   const [isWiggling, setIsWiggling] = useState(false)
+  const [isBonking, setIsBonking] = useState(false)
+  const [chappalBurstKey, setChappalBurstKey] = useState(0)
   const [confetti, setConfetti] = useState([])
   const [toastMsg, setToastMsg] = useState('')
-  const stillNoCount = useRef(0)
+  const chappalCount = useRef(0)
   const toastTimer = useRef(null)
   const wiggleTimer = useRef(null)
+  const bonkTimer = useRef(null)
 
   useEffect(() => {
-    // Preload & decode angry portrait so switching screens has zero flash
-    const img = new Image()
-    img.src = kamyaAngryPhoto
-    if (typeof img.decode === 'function') {
-      img.decode().catch(() => {})
-    }
+    // Preload & decode follow-up portraits so transitions have zero flash
+    ;[kamyaAngryPhoto, kamyaChappalPhoto].forEach((src) => {
+      const img = new Image()
+      img.src = src
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {})
+      }
+    })
     return () => {
       clearTimeout(toastTimer.current)
       clearTimeout(wiggleTimer.current)
+      clearTimeout(bonkTimer.current)
     }
   }, [])
 
@@ -88,22 +97,35 @@ function App() {
   }
 
   const handleStillNoClick = () => {
-    const idx = stillNoCount.current % STILL_NO_TOASTS.length
-    stillNoCount.current += 1
-    showToastMessage(STILL_NO_TOASTS[idx])
+    setToastMsg('')
+    setScreen('chappal')
+  }
+
+  const handleChappalNoClick = () => {
+    const idx = chappalCount.current % CHAPPAL_TOASTS.length
+    chappalCount.current += 1
+    showToastMessage(CHAPPAL_TOASTS[idx])
+    setChappalBurstKey((k) => k + 1)
+
     setIsWiggling(false)
+    setIsBonking(false)
     clearTimeout(wiggleTimer.current)
+    clearTimeout(bonkTimer.current)
     requestAnimationFrame(() => {
       setIsWiggling(true)
+      setIsBonking(true)
       wiggleTimer.current = setTimeout(() => setIsWiggling(false), 480)
+      bonkTimer.current = setTimeout(() => setIsBonking(false), 400)
     })
   }
 
   const isIntro = screen === 'intro'
+  const isAngry = screen === 'angry'
+  const isChappal = screen === 'chappal'
 
   return (
     <main className="page-shell">
-      <div className="poster-stage">
+      <div className={`poster-stage${isBonking ? ' is-bonking' : ''}`}>
         {/* Persistent exact background clouds (never re-mounts or flickers) */}
         <SoftClouds className="clouds-bg" />
 
@@ -192,9 +214,9 @@ function App() {
 
         {/* ——— Screen 2: Angry Reaction ("EXCUSE ME????") ——— */}
         <section
-          className={`scene-layer${!isIntro ? ' is-active' : ' is-hidden-angry'}`}
-          aria-hidden={isIntro}
-          inert={isIntro}
+          className={`scene-layer${isAngry ? ' is-active' : ' is-hidden-angry'}`}
+          aria-hidden={!isAngry}
+          inert={!isAngry}
         >
           <AngerVein className="angry-vein-top" />
 
@@ -244,7 +266,7 @@ function App() {
           <div className="angry-secondary-zone">
             <button
               type="button"
-              className={`still-no-btn${isWiggling ? ' is-wiggling' : ''}`}
+              className="still-no-btn"
               onClick={handleStillNoClick}
             >
               No, I still won&apos;t.{' '}
@@ -264,6 +286,104 @@ function App() {
           </footer>
           <DoublePinkLine className="angry-footer-line" />
         </section>
+
+        {/* ——— Screen 3: Chappal Warning ("चप्पल खानी है क्या तुम्हें?") ——— */}
+        <section
+          className={`scene-layer${isChappal ? ' is-active' : ' is-hidden-chappal'}`}
+          aria-hidden={!isChappal}
+          inert={!isChappal}
+        >
+          <AngerVein className="angry-vein-top" />
+
+          <header className="angry-headline">
+            <h1>EXCUSE ME????</h1>
+          </header>
+          <DoublePinkLine className="angry-underline" />
+
+          <AngrySteamFace className="angry-steam-face" />
+
+          <div className="angry-subtitle chappal-sub">
+            <p>
+              You still said <span className="no-highlight">NO</span>
+              <br />
+              to my birthday?!?!
+            </p>
+          </div>
+          <DoublePinkLine className="angry-sub-underline" />
+
+          <CrownDoodle className="chappal-crown" />
+          <StormScribble className="chappal-scribble" />
+          <ChappalSwingLines className="chappal-swing-lines" />
+          <AngryBurstRight className="chappal-burst-right" />
+          <DoubleExclaim className="chappal-exclaim" />
+
+          <div className="kamya-chappal-wrap">
+            <img
+              src={kamyaChappalPhoto}
+              alt="Kamya raising a floral slipper menacingly and holding her hand out"
+              className="kamya-chappal-photo"
+              draggable={false}
+            />
+          </div>
+
+          <div className="chappal-banner-zone">
+            <ButtonRays
+              className="btn-rays-left chappal-rays-left"
+              side="left"
+            />
+            <div className="chappal-banner-pill">
+              <p>
+                चप्पल खानी है क्या तुम्हें?{' '}
+                <span className="emoji-plain" aria-hidden="true">😠</span>
+                <ChappalIcon className="banner-chappal-icon" />
+              </p>
+            </div>
+            <ButtonRays
+              className="btn-rays-right chappal-rays-right"
+              side="right"
+            />
+          </div>
+
+          <div className="chappal-primary-zone">
+            <button
+              type="button"
+              className="chaos-btn chappal-join-btn"
+              onClick={handleEnterChaos}
+            >
+              <span>ठीक है, मैं join करता हूँ...</span>
+              <span className="emoji-plain" aria-hidden="true">🥺💗</span>
+            </button>
+          </div>
+
+          <div className="chappal-secondary-zone">
+            <button
+              type="button"
+              className={`still-no-btn chappal-still-no-btn${isWiggling ? ' is-wiggling' : ''}`}
+              onClick={handleChappalNoClick}
+            >
+              नहीं, अभी भी नहीं!{' '}
+              <span className="emoji-plain" aria-hidden="true">😤</span>
+            </button>
+          </div>
+
+          <footer className="chappal-footer">
+            <p>
+              सोच लो...
+              <br />
+              अगली बार सीधे चप्पल पड़ेगी!{' '}
+              <span className="emoji-plain" aria-hidden="true">😏</span>
+            </p>
+          </footer>
+          <DoublePinkLine className="chappal-footer-line" />
+        </section>
+
+        {/* Flying chappal bonk animation */}
+        {chappalBurstKey > 0 && (
+          <ChappalIcon
+            key={chappalBurstKey}
+            className="flying-chappal"
+          />
+        )}
 
         {/* Interactive celebration burst */}
         {confetti.length > 0 && (
