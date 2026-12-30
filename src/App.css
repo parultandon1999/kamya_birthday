@@ -1177,7 +1177,7 @@
   height: 20px;
 }
 
-/* ——— Welcome Video (Iris Portal Bloom — non-pixelated!) ——— */
+/* ——— Welcome Video (Ultra-Feminine Blooming Heart Portal & Rose Petals) ——— */
 .welcome-video-overlay {
   position: fixed;
   inset: 0;
@@ -1185,45 +1185,114 @@
   height: 100dvh;
   z-index: 75;
   overflow: hidden;
-  background-color: #fddee6;
+  background-color: #ffe3ef;
   transform-origin: center center;
-  clip-path: circle(0% at 50% 68%);
-  opacity: 0;
+  opacity: 1;
   pointer-events: auto;
-  will-change: clip-path, opacity, transform;
+  will-change: opacity, transform;
 }
 
 .welcome-video-overlay.is-opening {
-  animation: iris-open 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: video-soft-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .welcome-video-overlay.is-playing {
-  clip-path: circle(160% at 50% 50%);
   opacity: 1;
+  transform: scale(1);
 }
 
 .welcome-video-overlay.is-closing {
-  clip-path: circle(160% at 50% 50%);
-  animation: veil-fade-out 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: veil-fade-out 0.68s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* Warm soft-pink glow ring that sweeps outward with the iris portal */
-.iris-glow-ring {
+/* Pure GPU Heart-Cutout Silk Curtain (framed right over Kamya's eyes & smile) */
+.heart-portal-curtain {
   position: fixed;
-  left: 50%;
-  top: 68%;
-  width: 24vmax;
-  height: 24vmax;
-  border-radius: 50%;
+  inset: 0;
+  z-index: 79;
   pointer-events: none;
-  z-index: 78;
-  border: 6px solid rgba(255, 255, 255, 0.92);
-  box-shadow:
-    0 0 36px 14px rgba(255, 69, 145, 0.55),
-    inset 0 0 28px 6px rgba(255, 194, 220, 0.65);
-  transform: translate(-50%, -50%) scale(0.05);
-  opacity: 0.95;
-  animation: iris-ring-expand 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-portal-svg {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  margin-left: -50vmax;
+  margin-top: -50vmax;
+  width: 100vmax;
+  height: 100vmax;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  animation: heart-portal-bloom 1.12s cubic-bezier(0.65, 0.02, 0.24, 1) forwards;
+}
+
+/* Swirling hearts, rose petals & golden sparkles bursting from heart center */
+.feminine-burst-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 81;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fem-burst-piece {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fem-burst-fly 1.18s cubic-bezier(0.16, 0.9, 0.28, 1) forwards;
+}
+
+.fem-burst-piece svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(255, 70, 150, 0.35));
+}
+
+.fem-burst-piece.fem-sparkle {
+  width: 24px;
+  height: 24px;
+}
+
+.fem-burst-piece.fem-petal {
+  width: 22px;
+  height: 26px;
+}
+
+/* Soft drifting rose petals around the screen edges */
+.rose-petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rose-petal-item {
+  position: absolute;
+  top: -36px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: rose-petal-fall;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+.rose-petal-item svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(210, 60, 120, 0.22));
 }
 
 /* Slight close-up zoom crops out bottom-right corner star (✦) completely */
@@ -1239,44 +1308,85 @@
   display: block;
 }
 
-/* Gentle silk blush tint veil that blooms right as video exits to Page 2 */
+/* Dreamy pearl-blush silk veil that blooms as video glides into Page 2 */
 .welcome-video-veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, #fff4f8 0%, #fddee6 75%);
+  background: radial-gradient(circle at 50% 48%, #fff7fa 0%, #ffe3ef 58%, #ffd1e6 100%);
   opacity: 0;
   pointer-events: none;
 }
 
 .welcome-video-overlay.is-closing .welcome-video-veil {
-  animation: veil-brighten 0.62s ease forwards;
+  animation: veil-brighten 0.68s ease forwards;
 }
 
-@keyframes iris-open {
+@keyframes video-soft-in {
   0% {
-    clip-path: circle(0% at 50% 68%);
-    opacity: 0.4;
-  }
-  18% {
-    opacity: 1;
+    transform: scale(1.06);
   }
   100% {
-    clip-path: circle(160% at 50% 50%);
-    opacity: 1;
+    transform: scale(1);
   }
 }
 
-@keyframes iris-ring-expand {
+@keyframes heart-portal-bloom {
   0% {
-    transform: translate(-50%, -50%) scale(0.08);
+    transform: scale(0.06);
     opacity: 1;
   }
-  70% {
-    opacity: 0.7;
+  26% {
+    transform: scale(0.75);
+    opacity: 1;
+  }
+  42% {
+    transform: scale(0.92);
+    opacity: 1;
+  }
+  88% {
+    transform: scale(11.5);
+    opacity: 1;
   }
   100% {
-    transform: translate(-50%, -50%) scale(9.5);
+    transform: scale(14);
     opacity: 0;
+  }
+}
+
+@keyframes fem-burst-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        calc(-50% + var(--dy))
+      )
+      scale(var(--sc))
+      rotate(var(--rot));
+  }
+}
+
+@keyframes rose-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 106dvh, 0) rotate(260deg);
   }
 }
 
@@ -1287,7 +1397,7 @@
   }
   100% {
     opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 

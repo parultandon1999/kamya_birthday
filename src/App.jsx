@@ -5,6 +5,11 @@ import kamyaChappalPhoto from './assets/kamya-chappal.webp'
 import kamyaCryingGif from './assets/Gemini_Generated_Gif_495e7b579788166a.gif'
 import kamyaChaosVideo from './assets/gemini_generated_video_9719859d.mp4'
 import { PixelDissolve } from './components/PixelDissolve'
+import {
+  FeminineSparkleBurst,
+  HeartPortalCurtain,
+  RosePetalShower,
+} from './components/FemininePortalFX'
 import { playBonk, playParty, playPop, playSadFade } from './utils/sounds'
 import {
   AngerVein,
@@ -228,7 +233,7 @@ function App() {
     }
     const openDone = setTimeout(() => {
       setWelcomePhase((prev) => (prev === 'opening' ? 'playing' : prev))
-    }, 780)
+    }, 1150)
     // Safety fallback if a mobile browser delays `ended`
     clearTimeout(videoTimer.current)
     videoTimer.current = setTimeout(() => {
@@ -697,7 +702,7 @@ function App() {
         </div>
       )}
 
-      {/* Full-screen welcome video with smooth circular iris-portal bloom (non-pixelated) */}
+      {/* Full-screen welcome video with ultra-feminine blooming heart portal & rose petals */}
       {welcomePhase !== 'none' && (
         <>
           <div
@@ -720,8 +725,12 @@ function App() {
             <div className="welcome-video-veil" aria-hidden="true" />
           </div>
           {welcomePhase === 'opening' && (
-            <div className="iris-glow-ring" aria-hidden="true" />
+            <>
+              <HeartPortalCurtain />
+              <FeminineSparkleBurst />
+            </>
           )}
+          <RosePetalShower key={`petals-${welcomePhase === 'closing' ? 'close' : 'open'}`} />
         </>
       )}
 
